@@ -228,6 +228,21 @@
       color: #475467;
     }
 
+
+    .study-tip {
+      margin-top: 18px;
+      background: linear-gradient(135deg, #eff6ff, #faf5ff);
+      border: 1px solid #bfdbfe;
+      border-radius: 20px;
+      padding: 16px;
+      color: #334155;
+      line-height: 1.6;
+    }
+
+    .study-tip strong {
+      color: var(--primary-dark);
+    }
+
     .progress-area {
       margin-bottom: 22px;
     }
@@ -640,7 +655,7 @@
           <h2>Practice Spanish prepositions of place.</h2>
           <p style="margin-top: 12px; color: var(--muted); line-height: 1.7;">
             This activity helps students describe where people, places, and objects are located, and how movement works with prepositions.
-            It includes visual clues, English references, true/false questions, fill-in-the-blank, mini dialogues, and correction exercises.
+            It includes useful visual clues, English references, true/false questions, fill-in-the-blank, mini dialogues, correction exercises, and randomized multiple-choice options.
           </p>
 
           <div class="quick-guide">
@@ -711,6 +726,18 @@
               <strong>Instant feedback</strong>
               Correct answers are clearly marked as correct.
             </div>
+          </div>
+
+
+          <div class="study-tip">
+            <strong>Study tip:</strong> First look at the Spanish sentence and identify the reference point.
+            Then use the visual clue only as support. This helps you understand location instead of memorizing isolated words.
+          </div>
+
+
+          <div class="study-tip">
+            <strong>Study tip:</strong> First identify the reference point in the sentence.
+            Then choose the preposition that explains the location or movement. The answer options are randomized every time you start.
           </div>
 
           <button class="btn-primary" id="startBtn">Start</button>
@@ -1721,7 +1748,13 @@
     }
 
     function startQuiz() {
-      questions = shuffleArray(originalQuestions);
+      questions = shuffleArray(originalQuestions).map(question => {
+        const copy = { ...question };
+        if (copy.options && Array.isArray(copy.options)) {
+          copy.options = shuffleArray(copy.options);
+        }
+        return copy;
+      });
       currentIndex = 0;
       answers = questions.map(() => ({
         value: "",
@@ -1874,7 +1907,7 @@
       } else {
         feedbackBox.className = "feedback incorrect show";
         feedbackBox.innerHTML = `
-          <strong>Not quite. Try again.</strong>
+          <strong>Not quite. Review the sentence and visual clue.</strong>
           <p>The correct answer is: <strong>${escapeHTML(q.answer)}</strong>.</p>
           <p>${q.explanation}</p>
         `;
